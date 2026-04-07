@@ -1,0 +1,41 @@
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - frontend
+      - backend
+
+  frontend:
+    build: ./Frontend
+    volumes:
+      - ./Frontend:/usr/share/nginx/html
+
+  backend:
+    build: ./Backend
+    environment:
+      - DB_HOST=database
+      - REDIS_HOST=cache
+    depends_on:
+      - database
+      - cache
+
+  database:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: exam_db
+    volumes:
+      - db_data:/var/lib/mysql
+
+  cache:
+    image: redis:alpine
+
+volumes:
+  db_data:
+
+
+  

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IT Platform Exam</title>
+</head>
+<body>
+    <h1>IT Platform Exam</h1>
+    
+    <button onclick="checkApi()">Check API & Cache</button>
+    <p id="redis-counter">Redis Counter: --</p>
+
+    <hr>
+
+    <h3>Database Submission</h3>
+    <input type="text" id="userName" placeholder="Enter your name">
+    <button onclick="submitData()">Submit Data to DB</button>
+    <p id="db-status"></p>
+
+    <script>
+        async function checkApi() {
+            const res = await fetch('/api/status');
+            const data = await res.json();
+            document.getElementById('redis-counter').innerText = "Redis Counter: " + data.redis_hits;
+        }
+
+        async function submitData() {
+            const name = document.getElementById('userName').value;
+            const res = await fetch('/api/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: name })
+            });
+            const data = await res.json();
+            document.getElementById('db-status').innerText = data.message;
+        }
+    </script>
+</body>
+</html>c
